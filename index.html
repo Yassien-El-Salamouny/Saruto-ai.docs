@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Saruto AI Workspace — Public Documentation v2.0</title>
+
+<meta content="light dark" name="color-scheme"/><meta name="description" content="Public architecture and deployment documentation for Saruto AI Workspace, version 2.0.0."/><meta name="robots" content="index,follow"/><style>
+:root{color-scheme:light;--bg:#f6f7f9;--surface:#fff;--surface-2:#f1f3f6;--text:#202633;--muted:#697386;--border:#e2e6ec;--accent:#2767d8;--accent-soft:#eaf1ff;--sidebar:#111827;--sidebar-text:#d7deea;--sidebar-muted:#98a4b8;--sidebar-border:rgba(255,255,255,.09);--code-bg:#101722;--code-text:#e6edf5;--shadow:0 10px 35px rgba(15,23,42,.08);--sidebar-width:310px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body.stackedit{margin:0!important;background:var(--bg)!important;color:var(--text)!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important;font-size:15px;line-height:1.72;min-width:320px}body[data-theme="dark"]{color-scheme:dark;--bg:#0c111b;--surface:#121a27;--surface-2:#1a2534;--text:#e6edf5;--muted:#9aa8bc;--border:#2a3545;--accent:#81aaff;--accent-soft:#1c2e4b;--sidebar:#080d15;--sidebar-text:#d7deea;--sidebar-muted:#8d9ab0;--sidebar-border:rgba(255,255,255,.09);--code-bg:#080d15;--code-text:#e6edf5;--shadow:0 10px 35px rgba(0,0,0,.28)}
+.app-topbar{height:64px;position:fixed;inset:0 0 auto 0;z-index:1000;display:flex;align-items:center;gap:16px;padding:0 24px;background:var(--surface);border-bottom:1px solid var(--border);box-shadow:0 2px 14px rgba(15,23,42,.035)}
+.icon-button{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);cursor:pointer;transition:background .18s,border-color .18s,transform .18s}.icon-button:hover{background:var(--surface-2);border-color:var(--accent)}.icon-button svg,.search-box svg,.toc-expand svg,.copy-button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.brand{display:flex;align-items:center;gap:11px;text-decoration:none!important;color:var(--text)!important;min-width:0}.brand-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(135deg,#2767d8,#6d52c8);color:#fff;font-weight:800;font-size:17px}.brand-copy{display:flex;flex-direction:column;line-height:1.2}.brand-copy strong{font-size:14px;letter-spacing:.02em}.brand-copy small{margin-top:4px;color:var(--muted);font-size:11px}.topbar-actions{margin-left:auto;display:flex;align-items:center;gap:14px}.topbar-meta{color:var(--muted);font-size:12px}.header-link{color:var(--accent);font-size:12px;font-weight:650;text-decoration:none;white-space:nowrap}.header-link:hover{text-decoration:underline}.moon-icon{display:none}body[data-theme="dark"] .sun-icon{display:none}body[data-theme="dark"] .moon-icon{display:block}
+.docs-sidebar{position:fixed;z-index:900;top:64px;bottom:0;left:0;width:var(--sidebar-width);display:flex;flex-direction:column;padding:24px 16px 14px;background:var(--sidebar);color:var(--sidebar-text);border-right:1px solid var(--sidebar-border);transform:translateX(0);transition:transform .25s ease;overflow:hidden}.sidebar-heading{display:flex;align-items:center;justify-content:space-between;padding:0 7px 18px}.eyebrow{font-size:9px;font-weight:800;letter-spacing:.16em;color:var(--sidebar-muted)}.sidebar-heading h2{font-size:21px;line-height:1.2;margin:5px 0 0;color:#fff;font-weight:700}.chapter-count{width:31px;height:31px;display:grid;place-items:center;border-radius:9px;background:rgba(255,255,255,.09);color:#fff;font-weight:700;font-size:12px}.search-box{height:42px;display:flex;align-items:center;gap:9px;padding:0 11px;margin:0 4px 18px;border:1px solid var(--sidebar-border);border-radius:9px;background:rgba(255,255,255,.055);color:var(--sidebar-muted)}.search-box svg{width:16px;height:16px;flex:none}.search-box input{width:100%;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:inherit;font-size:12px}.search-box input::placeholder{color:#9ba7b9}.search-box kbd{font-size:10px;padding:1px 5px;border:1px solid rgba(255,255,255,.17);border-radius:4px;color:#9ba7b9}.toc-nav{overflow-y:auto;overscroll-behavior:contain;padding:0 2px 18px;flex:1;scrollbar-width:thin;scrollbar-color:#465165 transparent}.toc-list,.toc-children{list-style:none;margin:0;padding:0}.toc-chapter{margin:2px 0}.toc-row{min-height:36px;display:flex;align-items:center;gap:3px;border-radius:7px}.toc-link{display:block;flex:1;min-width:0;padding:8px 9px;color:#c6cfdd!important;text-decoration:none!important;font-size:12.5px;line-height:1.42;border-left:2px solid transparent;overflow-wrap:anywhere;transition:background .15s,color .15s}.toc-link:hover{background:rgba(255,255,255,.07);color:#fff!important}.toc-link.active{background:rgba(66,125,235,.17);color:#fff!important;border-left-color:#6ea1ff;font-weight:650}.toc-expand{width:27px;height:27px;flex:none;margin-right:4px;display:grid;place-items:center;border:0;border-radius:6px;background:transparent;color:var(--sidebar-muted);cursor:pointer}.toc-expand:hover{background:rgba(255,255,255,.09);color:#fff}.toc-expand svg{width:15px;height:15px;transition:transform .18s}.toc-chapter.is-expanded>.toc-row .toc-expand svg{transform:rotate(90deg)}.toc-children{display:none;margin:0 0 5px 12px;padding:3px 0 3px 10px;border-left:1px solid rgba(255,255,255,.12)}.toc-chapter.is-expanded>.toc-children{display:block}.toc-subsection .toc-link{padding:6px 8px;font-size:11.5px;color:#9eabbe!important}.toc-subsection .toc-link.active{color:#fff!important}.toc-nav [hidden]{display:none!important}.toc-loading{padding:12px;color:var(--sidebar-muted);font-size:12px}.sidebar-footer{display:flex;align-items:center;gap:8px;padding:13px 8px 2px;border-top:1px solid var(--sidebar-border);font-size:10px;color:var(--sidebar-muted)}.status-dot{width:7px;height:7px;border-radius:50%;background:#3bbd83;box-shadow:0 0 0 3px rgba(59,189,131,.12)}
+.document-main{margin-left:var(--sidebar-width);padding:64px 44px 90px;min-height:100vh;transition:margin-left .25s ease}.document-content{max-width:1100px;margin:0 auto;padding:35px 42px 70px;background:var(--surface);border:1px solid var(--border);border-radius:13px;box-shadow:var(--shadow);color:var(--text);font-size:15px;line-height:1.78;overflow-wrap:anywhere}.document-content>*:first-child{margin-top:0}.document-content h1,.document-content h2,.document-content h3,.document-content h4{color:var(--text);line-height:1.3;scroll-margin-top:88px;font-weight:750}.document-content h1{font-size:32px;letter-spacing:-.035em;margin:0 0 22px;padding:0 0 19px;border-bottom:1px solid var(--border)}.document-content h2{font-size:24px;letter-spacing:-.025em;margin:52px 0 20px;padding:0 0 11px;border-bottom:1px solid var(--border)}.document-content h3{font-size:18px;margin:30px 0 14px}.document-content h4{font-size:16px;margin:24px 0 10px}.document-content p{margin:0 0 17px}.document-content strong{font-weight:700}.document-content a{color:var(--accent);text-decoration:none}.document-content a:hover{text-decoration:underline}.document-content ul,.document-content ol{padding-left:27px;margin:12px 0 22px}.document-content li{padding-left:3px;margin:5px 0}.document-content li>p{margin:0 0 7px}.document-content hr{height:1px;border:0;background:var(--border);margin:34px 0}.document-content blockquote{margin:18px 0;padding:12px 18px;border-left:3px solid var(--accent);background:var(--surface-2);border-radius:0 8px 8px 0}.document-content code:not(pre code){padding:2px 5px;border:1px solid var(--border);border-radius:5px;background:var(--surface-2);color:var(--text);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88em}.document-content table{width:100%;border-collapse:collapse;margin:20px 0 28px;font-size:13.5px;line-height:1.55;display:table}.document-content th,.document-content td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}.document-content th{background:var(--surface-2);font-weight:700;color:var(--text)}.document-content tbody tr:hover{background:var(--surface-2)}
+.code-card{position:relative;margin:18px 0 25px;border:1px solid #263345;border-radius:11px;overflow:hidden;background:var(--code-bg);box-shadow:0 4px 12px rgba(5,10,20,.08)}.code-toolbar{height:39px;display:flex;align-items:center;justify-content:space-between;padding:0 11px 0 15px;background:rgba(255,255,255,.045);border-bottom:1px solid rgba(255,255,255,.09)}.code-language{font-size:10px;font-weight:750;letter-spacing:.12em;color:#a8b7ca}.copy-button{height:27px;display:inline-flex;align-items:center;gap:6px;padding:0 9px;border:1px solid rgba(255,255,255,.14);border-radius:6px;background:rgba(255,255,255,.06);color:#d9e4f2;font:inherit;font-size:11px;cursor:pointer}.copy-button svg{width:13px;height:13px}.copy-button:hover{background:rgba(255,255,255,.13)}.copy-button.copied{color:#78e0ad;border-color:rgba(120,224,173,.4)}.document-content pre{display:block;margin:0!important;padding:17px 19px!important;max-width:100%;overflow-x:hidden!important;overflow-y:visible!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;word-break:normal!important;background:transparent!important;color:var(--code-text)!important;font:12.5px/1.7 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace!important;tab-size:2}.document-content pre code{white-space:inherit!important;overflow-wrap:anywhere!important;word-break:normal!important;background:transparent!important;color:inherit!important;font:inherit!important}.token.comment,.token.prolog,.token.doctype{color:#8293a8}.token.string,.token.attr-value{color:#a5d6a7}.token.function,.token.keyword{color:#8ab4f8}.token.variable,.token.parameter{color:#f2c879}.token.number,.token.boolean{color:#c4a7e7}.token.operator,.token.punctuation{color:#b8c4d4}.back-to-top{position:fixed;z-index:700;right:25px;bottom:25px;width:43px;height:43px;border:1px solid var(--border);border-radius:50%;background:var(--surface);color:var(--text);font-size:22px;box-shadow:var(--shadow);cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s}.back-to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}.sidebar-backdrop{display:none}
+body.sidebar-collapsed .docs-sidebar{transform:translateX(-100%)}body.sidebar-collapsed .document-main{margin-left:0}
+@media(max-width:1100px){.document-main{padding-left:25px;padding-right:25px}.document-content{padding:30px 28px 55px}}
+@media(max-width:820px){.header-link{display:none}:root{--sidebar-width:300px}.app-topbar{height:58px;padding:0 13px;gap:11px}.brand-copy small{display:none}.topbar-meta{display:none}.docs-sidebar{top:58px;transform:translateX(-100%);box-shadow:12px 0 35px rgba(0,0,0,.2)}body.sidebar-open-mobile .docs-sidebar{transform:translateX(0)}body.sidebar-open-mobile .sidebar-backdrop.visible{display:block;position:fixed;z-index:850;inset:58px 0 0;background:rgba(2,6,14,.48)}.document-main{margin-left:0!important;padding:58px 12px 45px}.document-content{padding:25px 19px 45px;border-radius:9px}.document-content h1{font-size:26px}.document-content h2{font-size:21px;margin-top:42px}.document-content h3{font-size:17px}.document-content table{display:block;overflow-x:auto;white-space:normal}.document-content pre{font-size:11.5px!important;padding:13px!important}.back-to-top{right:15px;bottom:15px}}
+@media print{.app-topbar,.docs-sidebar,.sidebar-backdrop,.back-to-top,.code-toolbar,.header-link{display:none!important}.document-main{margin:0!important;padding:0!important}.document-content{max-width:none;border:0;box-shadow:none;padding:0}.document-content pre{white-space:pre-wrap!important;overflow:visible!important}.code-card{break-inside:avoid}}
+
+/* Light-theme sidebar palette: keep navigation in sync with the document theme. */
+body[data-theme="light"] .docs-sidebar{
+  background:#f8fafc;
+  color:#202633;
+  border-right-color:#e2e6ec;
+}
+body[data-theme="light"] .sidebar-heading h2{color:#202633}
+body[data-theme="light"] .eyebrow{color:#64748b}
+body[data-theme="light"] .chapter-count{
+  background:#e9eef5;
+  color:#344054;
+}
+body[data-theme="light"] .search-box{
+  background:#fff;
+  border-color:#dce3ec;
+  color:#64748b;
+}
+body[data-theme="light"] .search-box input{color:#202633}
+body[data-theme="light"] .search-box input::placeholder{color:#8792a3}
+body[data-theme="light"] .search-box kbd{
+  border-color:#d7dee8;
+  color:#64748b;
+}
+body[data-theme="light"] .toc-nav{scrollbar-color:#c4cedb transparent}
+body[data-theme="light"] .toc-link{color:#465267!important}
+body[data-theme="light"] .toc-link:hover{
+  background:rgba(32,38,51,.055);
+  color:#172033!important;
+}
+body[data-theme="light"] .toc-link.active{
+  background:#e8f0ff;
+  color:#174ea6!important;
+  border-left-color:#2767d8;
+}
+body[data-theme="light"] .toc-expand{color:#697386}
+body[data-theme="light"] .toc-expand:hover{
+  background:rgba(32,38,51,.07);
+  color:#202633;
+}
+body[data-theme="light"] .toc-children{border-left-color:#d8e0ea}
+body[data-theme="light"] .toc-subsection .toc-link{color:#68758a!important}
+body[data-theme="light"] .toc-subsection .toc-link.active{color:#174ea6!important}
+body[data-theme="light"] .sidebar-footer{
+  color:#697386;
+  border-top-color:#e2e6ec;
+}
+
+</style></head>
+<body class="stackedit saruto-docs-app">
+<header class="app-topbar">
+<button aria-expanded="true" aria-label="Toggle navigation sidebar" class="icon-button sidebar-toggle" id="sidebarToggle" title="Toggle sidebar" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+</button>
+<a aria-label="Back to document title" class="brand" href="#saruto-ai-workspace-architecture-deployment-manual">
+<span class="brand-mark">S</span>
+<span class="brand-copy"><strong>Saruto AI</strong><small>Public Documentation · v2.0</small></span>
+</a>
+<div class="topbar-actions">
+<span class="topbar-meta">12 chapters</span>
+<a class="header-link" href="Saruto-AI-Workspace-Manual-v2.0.md" download>Download Markdown</a>
+<a class="header-link" href="https://saruto-ai.opik.net/" target="_blank" rel="noopener noreferrer">AI Portal ↗</a>
+<button aria-label="Switch to dark theme" class="icon-button theme-toggle" id="themeToggle" title="Switch theme" type="button">
+<svg aria-hidden="true" class="sun-icon" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+<svg aria-hidden="true" class="moon-icon" viewbox="0 0 24 24"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"></path></svg>
+</button>
+</div>
+</header>
+<aside aria-label="Document navigation" class="docs-sidebar" id="docsSidebar">
+<div class="sidebar-heading">
+<div><span class="eyebrow">DOCUMENTATION</span><h2>Contents</h2></div>
+<span class="chapter-count">12</span>
+</div>
+<label class="search-box" for="tocSearch">
+<svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg>
+<input autocomplete="off" id="tocSearch" placeholder="Search chapters..." type="search"/>
+<kbd>/</kbd>
+</label>
+<nav class="toc-nav" id="tocNav"><p class="toc-loading">Building navigation…</p></nav>
+<div class="sidebar-footer"><span class="status-dot"></span> v2.0 · Pre-deployment</div>
+</aside>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+
+
+<main class="document-main" id="documentMain"><div class="stackedit__html document-content"><h1 id="saruto-ai-workspace-architecture-deployment-manual">Saruto AI Workspace — Architecture &amp; Deployment Manual</h1>
+<p><strong>Version:</strong> 2.0.0<br />
+<strong>Last Updated:</strong> 2026-12-07<br />
+<strong>Project:</strong> Saruto's AI Workspace<br />
+<strong>Owner:</strong> Saruto<br />
+<strong>Publication:</strong> Public documentation edition
+<strong>Deployment Status:</strong> Pre-deployment; runtime verification is pending</p>
+<blockquote>
+<p><strong>Public documentation notice:</strong> This site describes Saruto’s family-oriented workspace architecture and the current state of its implementation. The deployment source repository is private and is not distributed with this documentation. Some setup steps therefore describe the maintainer workflow rather than a turnkey public installer. Version 2.0 is a major architecture revision, not a claim of production deployment. Runtime verification remains pending.</p>
+</blockquote>
+<h2 id="1-project-overview">1. Project Overview</h2>
+<h3 id="1-1-purpose">1.1 Purpose</h3>
+<p>Saruto AI Workspace is a private, family-oriented AI workspace. It provides one authenticated interface for chatting with cloud-hosted AI models through LiteLLM, with Open WebUI as the frontend and PostgreSQL and Qdrant providing persistent application and retrieval data.</p>
+<p>The project is designed primarily for Saruto and invited family members, with the possibility of adding a small number of trusted friends. It is not intended to be an unrestricted public AI service. The public website is a branded access portal; the actual AI application and its credentials remain in the private infrastructure environment.</p>
+<h3 id="1-2-design-principles">1.2 Design principles</h3>
+<ul>
+<li><strong>Remote inference:</strong> model inference is performed by external API providers. The Oracle VM hosts the application and routes requests; it is not intended to run large language models locally.</li>
+<li><strong>Persistent data:</strong> application state, chat data, and vector collections are stored in persistent Docker volumes backed by PostgreSQL and Qdrant.</li>
+<li><strong>One frontend:</strong> Open WebUI is the main user interface. LiteLLM provides a common OpenAI-compatible model endpoint behind it.</li>
+<li><strong>Restricted access:</strong> public signup remains disabled by default. The application must require authentication before it is exposed through a public HTTPS endpoint.</li>
+<li><strong>Secrets stay private:</strong> real credentials belong in the untracked <code>.env</code> file on the server, never in <code>.env.example</code>, source code, screenshots, or documentation.</li>
+<li><strong>Deploy deliberately:</strong> static validation is performed before the first Oracle deployment. Runtime, provider, database, and external-access tests remain mandatory after deployment.</li>
+</ul>
+<h3 id="1-3-what-changed-in-version-2-0">1.3 What changed in version 2.0</h3>
+<p>Version 2.0 reflects the following changes from the 1.1 manual:</p>
+<ol>
+<li>Public portal and private infrastructure are maintained in separate GitHub repositories.</li>
+<li>The private repository now has separate GitHub Actions workflows for Gitleaks and deployment validation.</li>
+<li><code>.gitattributes</code> standardizes LF line endings for shell scripts and configuration files.</li>
+<li>The Compose stack binds Open WebUI and LiteLLM to host loopback rather than publishing them to every network interface. PostgreSQL and Qdrant have no host-published ports in the current Compose file.</li>
+<li>PostgreSQL is configured to hold both the Open WebUI database and a separate LiteLLM database.</li>
+<li>Open WebUI is configured to use a restricted LiteLLM virtual key rather than the LiteLLM master key.</li>
+<li>The installer validates environment values and Docker Compose v2, but expects Docker Engine and the Compose plugin to be installed separately.</li>
+<li>The OCI helper iterates through availability domains in the currently configured OCI region and defaults to no public IP.</li>
+<li>OpenClaw is represented by an example configuration, but is not yet part of the default Compose deployment.</li>
+<li>The earlier automatic anti-idle installation and model-warmup scheduling were removed from the default installer.</li>
+</ol>
+<h3 id="1-4-status-terminology">1.4 Status terminology</h3>
+<p>This manual distinguishes between three states:</p>
+<ul>
+<li><strong>Present in repository:</strong> the file or configuration exists in the current GitHub repository.</li>
+<li><strong>Static validation passed:</strong> syntax or configuration parsing passed. This does not prove that containers start or services work.</li>
+<li><strong>Runtime verified:</strong> the service has been deployed and tested against its real dependencies. No production runtime verification is claimed in this version.</li>
+</ul>
+<blockquote>
+<p><strong>Publication boundary:</strong> This documentation is public, but the deployment source is private. Examples use placeholders and illustrative values. Do not submit credentials, private server logs, personal data, or internal identifiers through public issues or discussions. This documentation does not grant access to the private deployment repository.</p>
+</blockquote>
+<h2 id="2-current-system-architecture">2. Current System Architecture</h2>
+<h3 id="2-1-intended-access-path">2.1 Intended access path</h3>
+<p>The intended end-user route is:</p>
+<pre><code class="language-text">Family member's browser
+        |
+        v
+https://saruto-ai.opik.net
+        |
+        v
+GitHub Pages public portal (Saruto-ai.portal)
+        |
+        |  black-hole loading animation, then redirect
+        v
+Tailscale Funnel HTTPS endpoint
+        |
+        v
+Oracle Cloud VM — host loopback port 3000
+        |
+        v
+Open WebUI container — port 8080
+</code></pre>
+<p>The public portal is not the AI backend. It hosts the loading page, branding assets, and the custom-domain declaration. The redirect target must be set to the real Tailscale Funnel HTTPS URL before the portal can forward users to the workspace.</p>
+<p><strong>Current limitation:</strong> the public <code>index.html</code> still contains the example value <code>https://YOUR-TAILSCALE-FUNNEL-HOST.ts.net</code>. With that placeholder, the page deliberately displays a configuration message and does not redirect. The real Funnel URL has not yet been installed in the public page.</p>
+<h3 id="2-2-ai-request-path">2.2 AI request path</h3>
+<pre><code class="language-text">User
+  |
+  v
+Open WebUI
+  |
+  | OpenAI-compatible API request
+  v
+LiteLLM (http://litellm:4000/v1 inside Docker network)
+  |
+  +----&gt; Google AI Studio / Gemini API
+  |
+  +----&gt; OpenRouter model routes
+</code></pre>
+<p>The browser communicates with Open WebUI. Open WebUI calls LiteLLM over the private Docker network. LiteLLM selects the configured provider route and applies the fallback rules in <code>deploy/litellm_config.yaml</code>.</p>
+<p>The provider API keys are loaded from environment variables. They are not placed in the browser or in the public portal.</p>
+<h3 id="2-3-data-path">2.3 Data path</h3>
+<ul>
+<li>Open WebUI uses PostgreSQL for persistent application data and chat-related state.</li>
+<li>Open WebUI uses Qdrant for vector storage and knowledge-base retrieval.</li>
+<li>LiteLLM uses its own PostgreSQL database for its database-backed features, including virtual-key management.</li>
+<li>Docker named volumes preserve PostgreSQL, Qdrant, and Open WebUI data across container recreation.</li>
+</ul>
+<h3 id="2-4-network-boundaries">2.4 Network boundaries</h3>
+<p>The current Compose configuration is designed to expose only host-loopback access for local diagnostics and reverse-proxy/Funnel forwarding:</p>
+<ul>
+<li>Open WebUI: <code>127.0.0.1:3000</code> on the host, mapped to container port <code>8080</code>.</li>
+<li>LiteLLM: <code>127.0.0.1:4000</code> on the host, mapped to container port <code>4000</code>.</li>
+<li>PostgreSQL: no host-published port.</li>
+<li>Qdrant: no host-published port.</li>
+<li>OpenClaw: not included in the current default Compose file.</li>
+</ul>
+<p>Binding a service to loopback prevents direct LAN binding through that published port; it does not by itself make an application private when a public reverse proxy or Tailscale Funnel is configured. Open WebUI authentication and access policy remain essential.</p>
+<h2 id="3-repository-layout-and-responsibilities">3. Repository Layout and Responsibilities</h2>
+<h3 id="3-1-public-repository-saruto-ai-portal">3.1 Public repository: <code>Saruto-ai.portal</code></h3>
+<p>The public repository contains the GitHub Pages landing portal. Its current structure is:</p>
+<pre><code class="language-text">Saruto-ai.portal/
+├── assets/
+│   ├── Black_hole.webm
+│   └── Boundless.svg
+├── CNAME
+├── README.md
+└── index.html
+</code></pre>
+<p>Responsibilities:</p>
+<ul>
+<li>Serve the Saruto AI Workspace-branded landing page through GitHub Pages.</li>
+<li>Display the black-hole animation and progress indicator.</li>
+<li>Declare <code>saruto-ai.opik.net</code> in the <code>CNAME</code> file.</li>
+<li>Redirect to the configured HTTPS Funnel URL after the loading sequence.</li>
+</ul>
+<p>The public repository must not contain provider API keys, <code>.env</code> files, database credentials, OCI credentials, or OpenClaw gateway tokens.</p>
+<h3 id="3-2-private-deployment-source">3.2 Private deployment source</h3>
+<p>The deployment implementation is maintained in a separate private infrastructure repository and is intentionally not included in this public documentation project.</p>
+<p>At a high level, that private source contains:</p>
+<ul>
+<li>Docker Compose definitions for the application and data services.</li>
+<li>A sanitized environment template and an installation helper.</li>
+<li>LiteLLM model-routing configuration.</li>
+<li>Database initialization and Oracle provisioning helpers.</li>
+<li>GitHub Actions workflows for secret scanning and static validation.</li>
+<li>An example configuration for the optional OpenClaw integration.</li>
+</ul>
+<p>This public repository contains documentation only. It does not publish the private installer, real environment files, provider credentials, OCI configuration, or service data. Readers who want to reproduce the architecture must provide their own infrastructure, accounts, credentials, and deployment implementation.</p>
+<h3 id="3-3-repository-separation">3.3 Repository separation</h3>
+<p>The public portal, public documentation, and private deployment source have different trust boundaries. Only presentation assets and sanitized documentation belong in public repositories. Real <code>.env</code> files, provider credentials, OCI credentials, private keys, and service data must remain outside public version control.</p>
+<h2 id="4-oracle-cloud-target-infrastructure">4. Oracle Cloud Target Infrastructure</h2>
+<h3 id="4-1-intended-compute-target">4.1 Intended compute target</h3>
+<p>The current OCI helper defaults to:</p>
+<table>
+<thead>
+<tr>
+  <th>Setting</th>
+  <th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Shape</td>
+  <td><code>VM.Standard.A1.Flex</code></td>
+</tr>
+<tr>
+  <td>OCPUs</td>
+  <td><code>2</code></td>
+</tr>
+<tr>
+  <td>Memory</td>
+  <td><code>12 GB</code></td>
+</tr>
+<tr>
+  <td>Instance name</td>
+  <td><code>ai-workspace-arm</code></td>
+</tr>
+<tr>
+  <td>Public IPv4</td>
+  <td>Disabled (<code>false</code>)</td>
+</tr>
+<tr>
+  <td>Capacity retry interval</td>
+  <td><code>60 seconds</code></td>
+</tr>
+<tr>
+  <td>Wait for instance state</td>
+  <td>Up to <code>1800 seconds</code> per launch attempt</td>
+</tr>
+</tbody>
+</table>
+<p>These are helper defaults, not a guarantee of Always Free eligibility, regional availability, quota, or zero cost. Confirm the current account limits, image, shape availability, boot-volume size, and pricing in the Oracle Console before creating an instance.</p>
+<h3 id="4-2-oci-helper-requirements">4.2 OCI helper requirements</h3>
+<p><code>deploy/scripts/catch_ampere.sh</code> requires the OCI CLI to be installed and authenticated on the machine running the script. The OCI CLI configuration in <code>~/.oci/config</code> determines the active region. Export these values before running the helper:</p>
+<pre><code class="language-bash">export TENANCY_OCID=&quot;ocid1.tenancy.oc1..REPLACE_ME&quot;
+export COMPARTMENT_OCID=&quot;ocid1.compartment.oc1..REPLACE_ME&quot;
+export SUBNET_OCID=&quot;ocid1.subnet.oc1..REPLACE_ME&quot;
+export IMAGE_OCID=&quot;ocid1.image.oc1..REPLACE_ME&quot;
+export SSH_AUTHORIZED_KEYS_FILE=&quot;$HOME/.ssh/id_ed25519.pub&quot;
+</code></pre>
+<p>Optional overrides include <code>SHAPE</code>, <code>OCPUS</code>, <code>MEMORY_GB</code>, <code>ASSIGN_PUBLIC_IP</code>, <code>INSTANCE_NAME</code>, <code>RETRY_SECONDS</code>, and <code>WAIT_SECONDS</code>.</p>
+<h3 id="4-3-capacity-retry-behavior">4.3 Capacity retry behavior</h3>
+<p>The helper obtains the availability-domain list for the configured tenancy and current region, then tries each returned availability domain. Capacity-related launch failures cause it to continue to the next availability domain. If all listed domains are unavailable, it waits for <code>RETRY_SECONDS</code> and tries again.</p>
+<p>The helper does <strong>not</strong> rotate through multiple OCI regions automatically. Change the region in the OCI CLI configuration and confirm the compartment, subnet, image, quotas, and permissions for that region before retrying.</p>
+<p>The helper defaults to no public IP. Do not enable a public IP unless the subnet, security lists/NSGs, and SSH ingress rules have been deliberately configured. Keep OCI OCIDs and private credentials out of the repository.</p>
+<h2 id="5-services-and-data-architecture">5. Services and Data Architecture</h2>
+<h3 id="5-1-default-compose-services">5.1 Default Compose services</h3>
+<p>The current <code>deploy/docker-compose.yml</code> defines four default services:</p>
+<table>
+<thead>
+<tr>
+  <th>Service</th>
+  <th>Purpose</th>
+  <th>Host exposure</th>
+  <th>Persistent data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>open-webui</code></td>
+  <td>Main chat and workspace interface</td>
+  <td><code>127.0.0.1:3000</code> → container <code>8080</code></td>
+  <td><code>openwebui_data</code> and PostgreSQL</td>
+</tr>
+<tr>
+  <td><code>litellm</code></td>
+  <td>OpenAI-compatible model gateway</td>
+  <td><code>127.0.0.1:4000</code></td>
+  <td>LiteLLM PostgreSQL database</td>
+</tr>
+<tr>
+  <td><code>postgres</code></td>
+  <td>Application and LiteLLM relational databases</td>
+  <td>No published host port</td>
+  <td><code>postgres_data</code></td>
+</tr>
+<tr>
+  <td><code>qdrant</code></td>
+  <td>Vector database for knowledge retrieval</td>
+  <td>No published host port</td>
+  <td><code>qdrant_data</code></td>
+</tr>
+</tbody>
+</table>
+<p>All four services join the internal Docker bridge network named <code>ai-network</code>.</p>
+<h3 id="5-2-open-webui">5.2 Open WebUI</h3>
+<p>Open WebUI is the user-facing application. The Compose file configures it to:</p>
+<ul>
+<li>Connect to LiteLLM at <code>http://litellm:4000/v1</code> over the Docker network.</li>
+<li>Authenticate to LiteLLM using <code>OPENWEBUI_LITELLM_KEY</code>, which is intended to be a restricted virtual key.</li>
+<li>Store application data in its Docker volume and PostgreSQL.</li>
+<li>Use Qdrant at <code>http://qdrant:6333</code> for vector storage.</li>
+<li>Keep public signup disabled by default through <code>ENABLE_SIGNUP=false</code>.</li>
+</ul>
+<p>On a fresh installation, create and verify the first administrator account while the application is not publicly exposed. Confirm the signup and authentication behavior in the installed Open WebUI version before enabling external access.</p>
+<h3 id="5-3-litellm">5.3 LiteLLM</h3>
+<p>LiteLLM provides a unified OpenAI-compatible API endpoint for the model aliases in <code>deploy/litellm_config.yaml</code>. It uses:</p>
+<ul>
+<li><code>LITELLM_MASTER_KEY</code> for administrative operations.</li>
+<li><code>OPENWEBUI_LITELLM_KEY</code> for regular Open WebUI requests.</li>
+<li>PostgreSQL through <code>DATABASE_URL</code> for database-backed LiteLLM functionality.</li>
+<li>Provider keys from environment variables such as <code>GOOGLE_API_KEY</code> and <code>OPENROUTER_API_KEY</code>.</li>
+</ul>
+<p>Do not configure Open WebUI with the LiteLLM master key. Generate a restricted virtual key with access only to the model aliases Open WebUI needs, and store that key in the private <code>.env</code> file.</p>
+<h3 id="5-4-postgresql-and-database-initialization">5.4 PostgreSQL and database initialization</h3>
+<p>The environment template defines two database names:</p>
+<ul>
+<li><code>POSTGRES_DB</code> defaults to <code>openwebui</code>.</li>
+<li><code>POSTGRES_LITELLM_DB</code> defaults to <code>litellm</code>.</li>
+</ul>
+<p><code>postgres-init/01-create-litellm-db.sh</code> is intended to run during the first initialization of a new PostgreSQL data directory. It creates the separate LiteLLM database owned by the configured PostgreSQL application user.</p>
+<p><strong>Deployment blocker to correct before first startup:</strong> the PostgreSQL initialization script bind mount does not currently match the repository’s folder layout. Docker resolves relative bind-mount paths from the Compose file’s directory (<a href="https://docs.docker.com/compose/intro/compose-application-model/">Compose application model</a>). Align the source path with the actual location of the initialization script and validate the rendered Compose configuration before initializing PostgreSQL.</p>
+<p>The PostgreSQL image's initialization scripts run only when its data directory is initialized for the first time. Adding or correcting this script later does not automatically create the second database inside an already initialized volume; that requires a separate migration or database-creation step.</p>
+<h3 id="5-5-qdrant">5.5 Qdrant</h3>
+<p>Qdrant stores vector embeddings used by knowledge-base retrieval. The current Compose file mounts <code>qdrant_data</code> and does not publish ports <code>6333</code> or <code>6334</code> to the host. Other services reach Qdrant through the internal Docker network. Keep it off the public interface.</p>
+<h3 id="5-6-resource-limits">5.6 Resource limits</h3>
+<p>The current default Compose limits are:</p>
+<table>
+<thead>
+<tr>
+  <th>Service</th>
+  <th style="text-align:right">Memory limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>PostgreSQL</td>
+  <td style="text-align:right"><code>1 GB</code></td>
+</tr>
+<tr>
+  <td>Qdrant</td>
+  <td style="text-align:right"><code>2 GB</code></td>
+</tr>
+<tr>
+  <td>LiteLLM</td>
+  <td style="text-align:right"><code>1 GB</code></td>
+</tr>
+<tr>
+  <td>Open WebUI</td>
+  <td style="text-align:right"><code>4 GB</code></td>
+</tr>
+<tr>
+  <td><strong>Total configured service limits</strong></td>
+  <td style="text-align:right"><strong>8 GB</strong></td>
+</tr>
+</tbody>
+</table>
+<p>These are upper limits for the containers, not measured consumption or a performance guarantee. A 12 GB VM must also reserve memory for Ubuntu, Docker, filesystem cache, and monitoring. Observe actual usage after deployment before adjusting limits or enabling optional services.</p>
+<h2 id="6-model-routing-and-provider-configuration">6. Model Routing and Provider Configuration</h2>
+<h3 id="6-1-current-model-aliases">6.1 Current model aliases</h3>
+<p>The current <code>deploy/litellm_config.yaml</code> defines these aliases:</p>
+<table>
+<thead>
+<tr>
+  <th>Workspace mode</th>
+  <th>Primary alias target</th>
+  <th>Fallback target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Casual</td>
+  <td>Google <code>gemini-3.5-flash-lite</code></td>
+  <td>OpenRouter <code>qwen3-coder:free</code></td>
+</tr>
+<tr>
+  <td>Thinker</td>
+  <td>Google <code>gemini-3.5-flash-lite</code></td>
+  <td>OpenRouter <code>qwen3-coder:free</code></td>
+</tr>
+<tr>
+  <td>Coder</td>
+  <td>OpenRouter <code>qwen3-coder:free</code></td>
+  <td>Google <code>gemini-3.5-flash-lite</code></td>
+</tr>
+<tr>
+  <td>Agentic alias</td>
+  <td>OpenRouter <code>qwen3-coder:free</code></td>
+  <td>Coder route and fallback</td>
+</tr>
+</tbody>
+</table>
+<p>The aliases are defined in LiteLLM, not in Open WebUI. Open WebUI should be configured to use the relevant aliases after LiteLLM is running and its restricted key has been created.</p>
+<h3 id="6-2-important-model-quality-distinction">6.2 Important model-quality distinction</h3>
+<p>The current Thinker profile uses the same primary and fallback routes as Casual. It is therefore a cost-oriented profile, not a separately provisioned high-reasoning model. If a stronger reasoning model is selected later, update the LiteLLM configuration, verify provider availability and cost, and revise this manual.</p>
+<p>The <code>agentic-primary</code> alias is only a LiteLLM route in the current configuration. It does not mean OpenClaw is already deployed or connected.</p>
+<h3 id="6-3-provider-credentials">6.3 Provider credentials</h3>
+<p>The default model list actively uses:</p>
+<ul>
+<li><code>GOOGLE_API_KEY</code></li>
+<li><code>OPENROUTER_API_KEY</code></li>
+</ul>
+<p><code>GROQ_API_KEY</code> and <code>NVIDIA_API_KEY</code> remain optional environment entries in the current template but are not referenced by the current default model list. Do not generate or store credentials for providers that the deployment does not use.</p>
+<p>Free-tier availability, account eligibility, regional access, model IDs, quotas, privacy terms, and provider routing can change. Recheck them in the provider dashboards immediately before deployment. A model route marked <code>:free</code> is not a promise of continuous availability or unlimited use.</p>
+<h3 id="6-4-litellm-settings">6.4 LiteLLM settings</h3>
+<p>The current configuration uses two retries, a 60-second request timeout, and <code>drop_params: true</code>. Fallbacks are defined for Casual, Thinker, Coder, and the Agentic alias. These settings require runtime testing with the actual providers and models; static YAML parsing alone does not test them.</p>
+<h2 id="7-environment-files-and-secret-management">7. Environment Files and Secret Management</h2>
+<h3 id="7-1-env-example-versus-env">7.1 <code>.env.example</code> versus <code>.env</code></h3>
+<p><code>deploy/.env.example</code> is a sanitized template intended to be committed. It contains placeholders, not working credentials. The real <code>deploy/.env</code> is created on the Oracle VM and must remain untracked and private.</p>
+<p>The repository <code>.gitignore</code> contains:</p>
+<pre><code class="language-gitignore">.env
+.env.*
+!.env.example
+</code></pre>
+<p>The exception allows <code>.env.example</code> to be committed. It is safe only while the file contains placeholders. <code>.gitignore</code> does not automatically untrack a file that was already committed.</p>
+<h3 id="7-2-important-environment-variables">7.2 Important environment variables</h3>
+<table>
+<thead>
+<tr>
+  <th>Variable</th>
+  <th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>POSTGRES_USER</code></td>
+  <td>PostgreSQL application user</td>
+</tr>
+<tr>
+  <td><code>POSTGRES_PASSWORD</code></td>
+  <td>PostgreSQL password</td>
+</tr>
+<tr>
+  <td><code>POSTGRES_DB</code></td>
+  <td>Open WebUI database name</td>
+</tr>
+<tr>
+  <td><code>POSTGRES_LITELLM_DB</code></td>
+  <td>Separate LiteLLM database name</td>
+</tr>
+<tr>
+  <td><code>LITELLM_MASTER_KEY</code></td>
+  <td>LiteLLM administrator key</td>
+</tr>
+<tr>
+  <td><code>OPENWEBUI_LITELLM_KEY</code></td>
+  <td>Restricted LiteLLM virtual key for Open WebUI</td>
+</tr>
+<tr>
+  <td><code>GOOGLE_API_KEY</code></td>
+  <td>Google AI Studio provider credential</td>
+</tr>
+<tr>
+  <td><code>OPENROUTER_API_KEY</code></td>
+  <td>OpenRouter provider credential</td>
+</tr>
+<tr>
+  <td><code>WEBUI_SECRET_KEY</code></td>
+  <td>Open WebUI application secret</td>
+</tr>
+<tr>
+  <td><code>ENABLE_SIGNUP</code></td>
+  <td>Defaults to <code>false</code></td>
+</tr>
+<tr>
+  <td><code>OPENCLAW_GATEWAY_TOKEN</code></td>
+  <td>Reserved for the optional OpenClaw integration</td>
+</tr>
+<tr>
+  <td><code>OPENCLAW_LITELLM_KEY</code></td>
+  <td>Restricted LiteLLM key intended for OpenClaw</td>
+</tr>
+</tbody>
+</table>
+<h3 id="7-3-generate-secrets-safely">7.3 Generate secrets safely</h3>
+<p>Generate separate random values for each secret. For example:</p>
+<pre><code class="language-bash">openssl rand -hex 32
+</code></pre>
+<p>Use a separate value for the PostgreSQL password, LiteLLM master key, Open WebUI secret, and OpenClaw gateway token. Prefix the LiteLLM master key with <code>sk-</code> if required by the chosen configuration. Never reuse provider API keys as application secrets.</p>
+<p>The installer sets restrictive permissions on <code>.env</code> (<code>chmod 600</code>). Preserve those permissions and avoid copying secrets into terminal transcripts, screenshots, issue comments, documentation, or chat.</p>
+<h3 id="7-4-git-line-endings-and-exclusions">7.4 Git line endings and exclusions</h3>
+<p><code>.gitattributes</code> enforces LF line endings for shell scripts and YAML/JSON files:</p>
+<pre><code class="language-gitattributes">*.sh text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+</code></pre>
+<p>The expanded <code>.gitignore</code> also excludes OCI state, SSH directories, private keys/certificates, service data, database files, backups, logs, virtual environments, and editor/OS artifacts.</p>
+<h2 id="8-deployment-and-installation">8. Deployment and Installation</h2>
+<h3 id="8-1-deployment-prerequisites">8.1 Deployment prerequisites</h3>
+<p>The current <code>deploy/install.sh</code> does not install Docker. Before running it on the Oracle VM, install and start:</p>
+<ul>
+<li>Docker Engine.</li>
+<li>Docker Compose v2 plugin (<code>docker compose</code>, not the legacy <code>docker-compose</code> command).</li>
+<li>Git and the basic operating-system utilities required by the chosen administration workflow.</li>
+</ul>
+<p>The VM must have access to the maintainer-controlled deployment source and the selected provider APIs. The deployment source is not included in this public documentation repository. Use a secure Git authentication method; do not embed a personal access token in a clone URL or shell history.</p>
+<h3 id="8-2-prepare-the-environment">8.2 Prepare the environment</h3>
+<p>From the <code>deploy/</code> directory on the Oracle VM:</p>
+<pre><code class="language-bash">cp .env.example .env
+chmod 600 .env
+nano .env
+</code></pre>
+<p>Replace every <code>REPLACE_ME</code> entry with a unique secret or the appropriate provider credential. Keep <code>OPENWEBUI_LITELLM_KEY</code> as a restricted virtual key; do not substitute the LiteLLM master key for it.</p>
+<h3 id="8-3-initial-database-and-litellm-startup">8.3 Initial database and LiteLLM startup</h3>
+<p>The intended first-run sequence is to start PostgreSQL, Qdrant, and LiteLLM, create a restricted LiteLLM virtual key, write that key to <code>.env</code>, and then start the full stack. The PostgreSQL init-script bind-mount path noted in Section 5.4 must be corrected before using this sequence.</p>
+<p>Example initial start command, after that path is corrected and the <code>.env</code> values are in place:</p>
+<pre><code class="language-bash">docker compose --env-file .env -f docker-compose.yml up -d postgres qdrant litellm
+</code></pre>
+<p>After LiteLLM is available, create a restricted virtual key with permissions for only the required model aliases. The project README contains an example request to the LiteLLM key-generation endpoint. Treat the returned key as a secret and place it in <code>OPENWEBUI_LITELLM_KEY</code> in <code>.env</code>.</p>
+<h3 id="8-4-run-the-installer">8.4 Run the installer</h3>
+<p>The current installer performs these actions:</p>
+<ol>
+<li>Locates <code>.env</code>, <code>.env.example</code>, and <code>docker-compose.yml</code> relative to <code>install.sh</code>.</li>
+<li>If <code>.env</code> does not exist, copies the sanitized template, applies restrictive permissions, and exits so the operator can edit it.</li>
+<li>Checks required environment variables for empty values and common template placeholders.</li>
+<li>Checks Docker Engine availability, using <code>sudo</code> when available and required.</li>
+<li>Requires Docker Compose v2.</li>
+<li>Runs <code>docker compose config --quiet</code> as a preflight check.</li>
+<li>Starts the default stack using <code>docker compose up -d --remove-orphans</code>.</li>
+</ol>
+<p>Run it with:</p>
+<pre><code class="language-bash">chmod +x install.sh
+./install.sh
+</code></pre>
+<p>The installer does not install Docker, provision the Oracle VM, configure Dynu, configure Tailscale, install anti-idle software, or schedule the warmup script.</p>
+<p><strong>Maintainer note:</strong> the installer’s missing-file diagnostic should be checked against the actual Compose filename before deployment.</p>
+<h3 id="8-5-first-administrator-and-local-checks">8.5 First administrator and local checks</h3>
+<p>Keep Open WebUI private during the initial setup. Create the first administrator account and verify signup settings and authentication in the installed application version. Then check container status and logs before configuring any public access.</p>
+<p>The expected host-local addresses are:</p>
+<ul>
+<li>Open WebUI: <code>http://127.0.0.1:3000</code></li>
+<li>LiteLLM diagnostics: <code>http://127.0.0.1:4000</code></li>
+</ul>
+<p>These addresses are intended for local diagnostics or a local reverse proxy/Funnel connection, not direct public exposure.</p>
+<h2 id="9-optional-openclaw-agentic-integration">9. Optional OpenClaw Agentic Integration</h2>
+<h3 id="9-1-intended-role">9.1 Intended role</h3>
+<p>OpenClaw is intended as an optional agentic capability, surfaced through the Open WebUI experience for trusted users who need agentic coding or multi-step task execution. It is not a replacement for the normal Casual, Thinker, or Coder chat routes.</p>
+<h3 id="9-2-current-repository-state">9.2 Current repository state</h3>
+<p>The private repository currently contains <code>openclaw/openclaw.json.example</code>. It defines a local-mode gateway on port <code>18789</code>, token authentication, an enabled OpenAI-compatible chat-completions endpoint, and a LiteLLM provider pointing at <code>http://litellm:4000/v1</code> with the <code>coder-primary</code> model.</p>
+<p><strong>Important:</strong> the current default <code>deploy/docker-compose.yml</code> defines only PostgreSQL, Qdrant, LiteLLM, and Open WebUI. The current repository tree does not contain the optional OpenClaw Compose service/overlay. Therefore, the JSON example is not sufficient to deploy OpenClaw yet. A reviewed Compose service or optional profile, persistent state/workspace volumes, startup dependencies, and a restricted access path still need to be added and tested.</p>
+<h3 id="9-3-security-boundary">9.3 Security boundary</h3>
+<p>An OpenClaw Gateway token is an operator-level credential. Do not expose the gateway directly to the public Internet or make a shared, operator-privileged endpoint callable by every family account. Before enabling the feature:</p>
+<ul>
+<li>Add the service as an optional, separately reviewed deployment component.</li>
+<li>Keep the gateway host binding on loopback or internal-only networking.</li>
+<li>Use a separate restricted LiteLLM virtual key for OpenClaw.</li>
+<li>Restrict the Open WebUI model/connection to trusted operators.</li>
+<li>Review OpenClaw tool permissions, workspace access, filesystem access, and container isolation.</li>
+<li>Verify configuration-variable expansion against the exact OpenClaw version; JSON syntax validation does not prove that the application resolves environment placeholders.</li>
+</ul>
+<h2 id="10-public-portal-dynu-domain-and-remote-access">10. Public Portal, Dynu Domain, and Remote Access</h2>
+<h3 id="10-1-public-portal-repository">10.1 Public portal repository</h3>
+<p>The public repository is <code>Saruto-ai.portal</code>. It includes the <code>Black_hole.webm</code> animation, <code>Boundless.svg</code> logo, <code>index.html</code>, <code>README.md</code>, and a <code>CNAME</code> file containing:</p>
+<pre><code class="language-text">saruto-ai.opik.net
+</code></pre>
+<p>The page runs a ten-second loading sequence and then redirects to the configured HTTPS destination using <code>window.location.replace</code>. It respects the browser's reduced-motion preference.</p>
+<h3 id="10-2-configure-the-real-funnel-destination">10.2 Configure the real Funnel destination</h3>
+<p>Before the public portal can forward users, replace the placeholder in <code>index.html</code>:</p>
+<pre><code class="language-javascript">const FUNNEL_URL = 'https://YOUR-TAILSCALE-FUNNEL-HOST.ts.net';
+</code></pre>
+<p>with the actual Tailscale Funnel HTTPS URL for the deployed Open WebUI host. The current page checks for placeholder hostnames and stops with a configuration message rather than redirecting to an example address.</p>
+<h3 id="10-3-dynu-and-github-pages">10.3 Dynu and GitHub Pages</h3>
+<p>The <code>CNAME</code> file declares the custom domain for GitHub Pages. Confirm that the DNS records in Dynu match GitHub Pages' current custom-domain instructions, that domain ownership is verified, and that HTTPS is enabled successfully in GitHub Pages. The presence of a <code>CNAME</code> file alone does not prove that DNS and TLS are configured correctly.</p>
+<h3 id="10-4-tailscale-funnel-security">10.4 Tailscale Funnel security</h3>
+<p>Tailscale Funnel provides a public HTTPS entry point. It does not make the forwarded application private. The exposed Open WebUI instance must still require authentication, public signup must remain disabled after initial administrator setup, and the host firewall must not directly expose LiteLLM, Qdrant, PostgreSQL, or the OpenClaw gateway.</p>
+<p>The Funnel should forward only to the intended Open WebUI listener. Do not forward the LiteLLM diagnostic port or database ports.</p>
+<h2 id="11-ci-static-validation-and-security-scanning">11. CI, Static Validation, and Security Scanning</h2>
+<h3 id="11-1-gitleaks-workflow">11.1 Gitleaks workflow</h3>
+<p><code>.github/workflows/gitleaks.yml</code> runs on pushes and pull requests targeting <code>main</code> or <code>master</code>, and can be triggered manually. It uses <code>actions/checkout@v6</code> with <code>fetch-depth: 0</code> and <code>gitleaks/gitleaks-action@v3</code>.</p>
+<p>A separate full-history Gitleaks CLI scan was also run against the locally fetched repository references on 2026-12-07. It reported no findings and exited successfully. A secret scan only covers the commits and references available to that scan; it cannot erase or certify unreachable Git objects, old forks, or third-party clones. Previously exposed credentials must remain revoked even after history rewriting.</p>
+<h3 id="11-2-deployment-validation-workflow">11.2 Deployment validation workflow</h3>
+<p><code>.github/workflows/validate-deployment.yml</code> runs on pushes to <code>main</code>, pull requests, and manual dispatch. It uses GitHub's Ubuntu runner and performs static checks:</p>
+<ul>
+<li>Bash syntax checks for <code>deploy/install.sh</code>, <code>deploy/scripts/catch_ampere.sh</code>, <code>deploy/scripts/warmup.sh</code>, and <code>postgres-init/01-create-litellm-db.sh</code>.</li>
+<li>ShellCheck on those shell scripts.</li>
+<li>Docker Compose rendering with <code>docker compose config --quiet</code>.</li>
+<li>YAML parsing for <code>deploy/litellm_config.yaml</code>.</li>
+<li>JSON parsing for <code>openclaw/openclaw.json.example</code>.</li>
+</ul>
+<p>The workflow does not start the services or contact provider APIs. It proves that the tested configuration parses and passes the listed static checks, not that deployment or runtime integration works.</p>
+<h3 id="11-3-development-and-validation-workflow">11.3 Development and validation workflow</h3>
+<p>Static checks are run locally where the required tools are available and in GitHub Actions on a Linux runner. The automated workflow checks Bash syntax, ShellCheck findings, Docker Compose rendering, LiteLLM YAML parsing, and OpenClaw JSON syntax. Docker Compose rendering does not start the services.</p>
+<p>These checks are intended to catch configuration and scripting errors before a cloud deployment. They are not substitutes for testing on the target Oracle VM.</p>
+<h3 id="11-4-static-checks-versus-runtime-tests">11.4 Static checks versus runtime tests</h3>
+<p>Static validation does not test:</p>
+<ul>
+<li>Container image downloads or container startup.</li>
+<li>PostgreSQL initialization and creation of the LiteLLM database.</li>
+<li>Qdrant readiness, collections, or embedding operations.</li>
+<li>LiteLLM authentication, provider connectivity, quota, fallback behavior, or response quality.</li>
+<li>Open WebUI login, first-admin setup, chat persistence, or RAG retrieval.</li>
+<li>OpenClaw startup, tools, security policy, or Open WebUI connection.</li>
+<li>Tailscale Funnel, Dynu DNS, GitHub Pages custom-domain TLS, or access from a family device.</li>
+</ul>
+<p>All of these require the Oracle VM and a controlled runtime deployment.</p>
+<h2 id="12-operations-known-issues-and-deployment-readiness">12. Operations, Known Issues, and Deployment Readiness</h2>
+<h3 id="12-1-persistent-data-and-backups">12.1 Persistent data and backups</h3>
+<p>The current named volumes are <code>postgres_data</code>, <code>qdrant_data</code>, and <code>openwebui_data</code>. Protect them as production data once the workspace is in use. Before updating images or changing database configuration, take consistent backups and verify that the backups can be restored.</p>
+<p>No automated backup-and-restore workflow is currently present in the repository. Define a backup schedule, off-host destination, retention policy, and restore test before treating the system as set-and-forget.</p>
+<h3 id="12-2-legacy-warmup-helper">12.2 Legacy warmup helper</h3>
+<p>A legacy warmup helper remains in the private deployment source, but the current installer does not schedule or execute it. The helper still uses an obsolete fixed path and an overly privileged LiteLLM credential. Do not enable it as-is. If warmup is retained, refactor it to use a restricted key, a repository-relative configuration path, proper error handling, and an explicit quota/cost policy.</p>
+<h3 id="12-3-known-corrections-before-deployment">12.3 Known corrections before deployment</h3>
+<p>The following items were identified from the current repository snapshot and should be resolved or consciously accepted before runtime deployment:</p>
+<table>
+<thead>
+<tr>
+  <th>Priority</th>
+  <th>Finding</th>
+  <th>Required action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Blocker</td>
+  <td>PostgreSQL initialization-script bind mount does not match the current repository folder layout.</td>
+  <td>Align the bind-mount source with the script location and re-run Compose validation.</td>
+</tr>
+<tr>
+  <td>Blocker for public redirect</td>
+  <td>Public <code>index.html</code> still uses the example Funnel hostname.</td>
+  <td>Set the actual production HTTPS Funnel URL after deployment.</td>
+</tr>
+<tr>
+  <td>OpenClaw pending</td>
+  <td>OpenClaw JSON example exists, but no OpenClaw service/overlay is present in the current repository tree or default Compose file.</td>
+  <td>Add and security-review the optional service before claiming the agentic tab is operational.</td>
+</tr>
+<tr>
+  <td>Security/operations</td>
+  <td>The legacy warmup helper uses an obsolete fixed path and an overly privileged LiteLLM credential.</td>
+  <td>Keep it disabled; refactor to use a restricted key and explicit quota policy, or remove it.</td>
+</tr>
+<tr>
+  <td>Minor</td>
+  <td>Installer's missing-file error text says <code>docker-compose.yaml</code>, while the actual file is <code>docker-compose.yml</code>.</td>
+  <td>Correct the diagnostic message.</td>
+</tr>
+<tr>
+  <td>Production hardening</td>
+  <td>LiteLLM and Open WebUI use rolling <code>main-latest</code>/<code>main</code> image tags in the current environment template.</td>
+  <td>Pin tested versions or image digests before long-term production use.</td>
+</tr>
+<tr>
+  <td>Documentation</td>
+  <td>The public portal README currently describes the site as a completed loading-only project, while the intended architecture uses it as a redirect to the workspace.</td>
+  <td>Update the public README so its description matches the intended version 2.0 behavior.</td>
+</tr>
+<tr>
+  <td>Operations</td>
+  <td>No automated backup/restore workflow is present.</td>
+  <td>Define and test backups before storing important family data.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-4-deployment-sequence">12.4 Deployment sequence</h3>
+<p>The planned deployment order is:</p>
+<ol>
+<li>Confirm Oracle account eligibility, region, quotas, image, network, and shape settings.</li>
+<li>Provision the Oracle ARM VM using the reviewed helper or Oracle Console.</li>
+<li>Secure SSH access and apply operating-system updates.</li>
+<li>Install Docker Engine and the Compose v2 plugin.</li>
+<li>Clone the private infrastructure repository securely.</li>
+<li>Correct the PostgreSQL init-script mount path and any other pre-deployment blockers.</li>
+<li>Create <code>.env</code> from the sanitized template and generate unique secrets.</li>
+<li>Start PostgreSQL, Qdrant, and LiteLLM; create the restricted Open WebUI LiteLLM virtual key.</li>
+<li>Start the default Compose stack using <code>install.sh</code>.</li>
+<li>Configure the first administrator and test local login, chat, database persistence, retrieval, provider routes, and logs.</li>
+<li>Configure Tailscale Funnel and verify the public access policy.</li>
+<li>Update the public portal's Funnel destination and verify <code>saruto-ai.opik.net</code> from an external device.</li>
+<li>Complete backup/restore tests and document the actual deployed versions and results.</li>
+<li>Add OpenClaw only after its deployment overlay, gateway security boundary, and Open WebUI access restrictions are ready.</li>
+</ol>
+<h3 id="12-5-current-readiness-snapshot-2026-12-07">12.5 Current readiness snapshot — 2026-12-07</h3>
+<table>
+<thead>
+<tr>
+  <th>Area</th>
+  <th>Current status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Repository separation</td>
+  <td>Present in GitHub</td>
+</tr>
+<tr>
+  <td>Sanitized <code>.env.example</code></td>
+  <td>Present in private repository</td>
+</tr>
+<tr>
+  <td><code>.gitignore</code> and <code>.gitattributes</code></td>
+  <td>Present in private repository</td>
+</tr>
+<tr>
+  <td>Gitleaks workflow</td>
+  <td>Present; successful run observed</td>
+</tr>
+<tr>
+  <td>Local full-history Gitleaks scan</td>
+  <td>No leaks reported in scanned reachable history</td>
+</tr>
+<tr>
+  <td>Deployment validation workflow</td>
+  <td>Present; successful run observed</td>
+</tr>
+<tr>
+  <td>Bash syntax and ShellCheck</td>
+  <td>Passed in the reported local checks</td>
+</tr>
+<tr>
+  <td>LiteLLM YAML and OpenClaw JSON parsing</td>
+  <td>Passed</td>
+</tr>
+<tr>
+  <td>Docker Compose config rendering</td>
+  <td>Passed in GitHub Actions</td>
+</tr>
+<tr>
+  <td>Oracle VM</td>
+  <td>Not yet provisioned</td>
+</tr>
+<tr>
+  <td>Container runtime</td>
+  <td>Not yet verified</td>
+</tr>
+<tr>
+  <td>Provider API calls and fallbacks</td>
+  <td>Not yet verified</td>
+</tr>
+<tr>
+  <td>PostgreSQL/Qdrant/Open WebUI runtime</td>
+  <td>Not yet verified</td>
+</tr>
+<tr>
+  <td>OpenClaw service deployment</td>
+  <td>Pending</td>
+</tr>
+<tr>
+  <td>Tailscale Funnel and Dynu public access</td>
+  <td>Pending</td>
+</tr>
+<tr>
+  <td>Automated backups and restore test</td>
+  <td>Pending</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-6-glossary">12.6 Glossary</h3>
+<ul>
+<li><strong>API:</strong> Application Programming Interface.</li>
+<li><strong>Compose:</strong> Docker's declarative multi-container application format and command-line tool.</li>
+<li><strong>Funnel:</strong> Tailscale feature that exposes a local service through a public HTTPS endpoint.</li>
+<li><strong>LiteLLM:</strong> A model gateway that provides a unified API interface to model providers.</li>
+<li><strong>OCPU:</strong> Oracle Cloud's CPU allocation unit for supported compute shapes.</li>
+<li><strong>OCI:</strong> Oracle Cloud Infrastructure.</li>
+<li><strong>Open WebUI:</strong> The user-facing AI chat/workspace application.</li>
+<li><strong>Qdrant:</strong> Vector database used for similarity search and retrieval.</li>
+<li><strong>RAG:</strong> Retrieval-Augmented Generation.</li>
+<li><strong>Virtual key:</strong> A restricted LiteLLM API credential with defined model access.</li>
+</ul>
+<hr />
+<p><strong>End of Saruto AI Workspace Public Manual — Version 2.0.0</strong></p>
+</div></main><script>
+(() => {
+  'use strict';
+
+  const body = document.body;
+  const sidebar = document.getElementById('docsSidebar');
+  const nav = document.getElementById('tocNav');
+  const search = document.getElementById('tocSearch');
+  const toggle = document.getElementById('sidebarToggle');
+  const backdrop = document.getElementById('sidebarBackdrop');
+  const themeToggle = document.getElementById('themeToggle');
+  const content = document.querySelector('.document-content');
+  const isMobile = () => window.matchMedia('(max-width: 820px)').matches;
+
+  // Build a nested TOC from the actual H2/H3 headings, rather than relying on
+  // StackEdit's shallow exported TOC. Existing heading IDs are preserved.
+  const headings = [...content.querySelectorAll('h2[id], h3[id]')];
+  const root = document.createElement('ul');
+  root.className = 'toc-list';
+  let currentChapter = null;
+
+  headings.forEach((heading) => {
+    const item = document.createElement('li');
+    item.className = heading.tagName.toLowerCase() === 'h2' ? 'toc-chapter' : 'toc-subsection';
+    item.dataset.searchText = heading.textContent.trim().toLocaleLowerCase();
+
+    const row = document.createElement('div');
+    row.className = 'toc-row';
+    const link = document.createElement('a');
+    link.href = '#' + heading.id;
+    link.textContent = heading.textContent.trim();
+    link.className = 'toc-link';
+    row.appendChild(link);
+
+    if (heading.tagName.toLowerCase() === 'h2') {
+      currentChapter = item;
+      item.appendChild(row);
+      const children = document.createElement('ul');
+      children.className = 'toc-children';
+      item.appendChild(children);
+      root.appendChild(item);
+    } else if (currentChapter) {
+      currentChapter.querySelector('.toc-children').appendChild(item);
+      item.appendChild(row);
+    }
+  });
+  nav.replaceChildren(root);
+
+  // Add expand/collapse controls only to chapters with subsections.
+  root.querySelectorAll('.toc-chapter').forEach((chapter) => {
+    const children = chapter.querySelector('.toc-children');
+    if (children && children.children.length) {
+      chapter.classList.add('has-children', 'is-expanded');
+      const caret = document.createElement('button');
+      caret.type = 'button';
+      caret.className = 'toc-expand';
+      caret.setAttribute('aria-label', 'Collapse subsections');
+      caret.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+      chapter.querySelector('.toc-row').appendChild(caret);
+      caret.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        const expanded = chapter.classList.toggle('is-expanded');
+        caret.setAttribute('aria-label', expanded ? 'Collapse subsections' : 'Expand subsections');
+      });
+    }
+  });
+
+  // Sidebar open/close. On phones it behaves as an overlay; on desktop the
+  // document pane expands into the freed space.
+  function setSidebar(open) {
+    body.classList.toggle('sidebar-collapsed', !open);
+    body.classList.toggle('sidebar-open-mobile', open && isMobile());
+    toggle.setAttribute('aria-expanded', String(open));
+    backdrop.classList.toggle('visible', open && isMobile());
+  }
+  toggle.addEventListener('click', () => {
+    const currentlyOpen = isMobile()
+      ? body.classList.contains('sidebar-open-mobile')
+      : !body.classList.contains('sidebar-collapsed');
+    setSidebar(!currentlyOpen);
+  });
+  backdrop.addEventListener('click', () => setSidebar(false));
+  window.addEventListener('resize', () => {
+    if (!isMobile()) {
+      body.classList.remove('sidebar-open-mobile');
+      backdrop.classList.remove('visible');
+    } else if (!body.classList.contains('sidebar-open-mobile')) {
+      body.classList.add('sidebar-collapsed');
+    }
+  });
+
+  // Search chapters and subsections. A matching subsection keeps its parent visible.
+  search.addEventListener('input', () => {
+    const query = search.value.trim().toLocaleLowerCase();
+    root.querySelectorAll('.toc-chapter').forEach((chapter) => {
+      const chapterMatch = chapter.dataset.searchText.includes(query);
+      const subItems = [...chapter.querySelectorAll('.toc-subsection')];
+      let subMatch = false;
+      subItems.forEach((sub) => {
+        const match = !query || sub.dataset.searchText.includes(query);
+        sub.hidden = !match;
+        if (match) subMatch = true;
+      });
+      chapter.hidden = !!query && !chapterMatch && !subMatch;
+      if (query && subMatch) chapter.classList.add('is-expanded');
+    });
+  });
+  search.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') { search.value = ''; search.dispatchEvent(new Event('input')); }
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
+      event.preventDefault(); search.focus();
+    }
+    if (event.key === 'Escape' && isMobile()) setSidebar(false);
+  });
+
+  // Current-section tracking. When the reading position changes, keep the
+  // active entry visible inside the sidebar's own scroll area. This deliberately
+  // scrolls only #tocNav, never the document pane or the browser window.
+  const links = [...root.querySelectorAll('.toc-link')];
+  const linkById = new Map(links.map(link => [decodeURIComponent(link.hash.slice(1)), link]));
+  let currentActiveId = null;
+
+  function keepActiveEntryVisible(active) {
+    if (!active || search.value.trim()) return;
+    // Wait until an expanded subsection has been laid out before measuring it.
+    requestAnimationFrame(() => {
+      const navRect = nav.getBoundingClientRect();
+      const activeRect = active.getBoundingClientRect();
+      const edgePadding = 22;
+      let scrollDelta = 0;
+
+      if (activeRect.top < navRect.top + edgePadding) {
+        scrollDelta = activeRect.top - navRect.top - edgePadding;
+      } else if (activeRect.bottom > navRect.bottom - edgePadding) {
+        scrollDelta = activeRect.bottom - navRect.bottom + edgePadding;
+      }
+
+      if (scrollDelta) {
+        nav.scrollBy({ top: scrollDelta, behavior: 'smooth' });
+      }
+    });
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    const visible = entries.filter(entry => entry.isIntersecting)
+      .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+    if (!visible.length) return;
+    const id = visible[0].target.id;
+    if (id === currentActiveId) return;
+    currentActiveId = id;
+
+    links.forEach(link => link.classList.remove('active'));
+    const active = linkById.get(id);
+    if (active) {
+      active.classList.add('active');
+      const chapter = active.closest('.toc-chapter');
+      if (chapter && active.closest('.toc-subsection')) chapter.classList.add('is-expanded');
+      keepActiveEntryVisible(active);
+    }
+  }, { rootMargin: '-15% 0px -72% 0px', threshold: 0 });
+  headings.forEach(heading => observer.observe(heading));
+
+  // Keep in-page navigation smooth and close the mobile drawer after selection.
+  root.addEventListener('click', (event) => {
+    const link = event.target.closest('a.toc-link');
+    if (!link) return;
+    if (isMobile()) setSidebar(false);
+  });
+
+  // Theme switching. Light is the initial theme to match StackEdit's export.
+  let savedTheme = 'light';
+  try { savedTheme = localStorage.getItem('saruto-docs-theme') || 'light'; } catch (_) {}
+  body.dataset.theme = savedTheme;
+  function updateThemeButton() {
+    const dark = body.dataset.theme === 'dark';
+    themeToggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    themeToggle.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
+  }
+  updateThemeButton();
+  themeToggle.addEventListener('click', () => {
+    body.dataset.theme = body.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('saruto-docs-theme', body.dataset.theme); } catch (_) {}
+    updateThemeButton();
+  });
+
+  // Turn each exported <pre><code> block into a copyable, wrapped code card.
+  function detectLanguage(pre) {
+    const code = pre.querySelector('code') || pre;
+    const cls = [...pre.classList, ...code.classList].join(' ');
+    const text = code.textContent.trim();
+    const match = cls.match(/language-([\w-]+)/i);
+    if (match) return match[1].toUpperCase();
+    if (/^<!doctype html|^<html/i.test(text)) return 'HTML';
+    if (/^(version:|services:|model_list:|litellm_settings:)/m.test(text)) return 'YAML';
+    if (/^(#!\/bin\/bash|bash -c |sudo |docker |git |curl |systemctl )/m.test(text)) return 'BASH';
+    if (/^# (PostgreSQL|LiteLLM|API Keys|Open WebUI|OpenClaw)/m.test(text)) return 'ENV';
+    return 'CODE';
+  }
+  content.querySelectorAll('pre').forEach((pre) => {
+    if (pre.parentElement.classList.contains('code-card')) return;
+    const card = document.createElement('div');
+    card.className = 'code-card';
+    const toolbar = document.createElement('div');
+    toolbar.className = 'code-toolbar';
+    const language = document.createElement('span');
+    language.className = 'code-language';
+    language.textContent = detectLanguage(pre);
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.className = 'copy-button';
+    copy.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span>';
+    copy.addEventListener('click', async () => {
+      const code = pre.querySelector('code') || pre;
+      const text = code.innerText.replace(/\n$/, '');
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (_) {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        area.remove();
+      }
+      copy.classList.add('copied');
+      copy.querySelector('span').textContent = 'Copied';
+      window.setTimeout(() => {
+        copy.classList.remove('copied');
+        copy.querySelector('span').textContent = 'Copy';
+      }, 1400);
+    });
+    toolbar.append(language, copy);
+    pre.parentNode.insertBefore(card, pre);
+    card.append(toolbar, pre);
+  });
+
+  // Back-to-top shortcut.
+  const topButton = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => topButton.classList.toggle('show', window.scrollY > 650), { passive: true });
+  topButton.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+})();
+</script><button aria-label="Back to top" class="back-to-top" id="backToTop" title="Back to top" type="button">↑</button></body>
+</html>
