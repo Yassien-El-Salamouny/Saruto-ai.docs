@@ -3,7 +3,7 @@
 Public documentation for **Saruto AI Workspace**, a private, family-oriented AI workspace project.
 
 - **Current documentation:** Version 2.0.0
-- **Main portal:** https://saruto-ai.opik.net/
+- **Main portal:** https://saruto-ai.cc.cd/
 - **Documentation homepage:** `index.html`
 - **Editable source:** `Saruto-AI-Workspace-Manual-v2.0.md`
 
